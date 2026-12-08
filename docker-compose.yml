@@ -1,0 +1,21 @@
+services:
+  mcp-server:
+    build: .
+    image: egypt-real-estate-agent
+    command: python mcp_server/server.py --http --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      - TARGET_DEVELOPER=${TARGET_DEVELOPER:-Rosetta Coast Group}
+
+  ui:
+    image: egypt-real-estate-agent
+    command: python app.py
+    ports:
+      - "7862:7862"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - MCP_SERVER_URL=http://mcp-server:8000/sse
+      - GRADIO_HOST=0.0.0.0
+    depends_on:
+      - mcp-server

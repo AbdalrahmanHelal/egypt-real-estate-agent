@@ -1,0 +1,4 @@
+-r requirements.txt
+ragas>=0.1
+datasets>=2.16
+langchain-openai>=0.1

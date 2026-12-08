@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "egypt-real-estate": {
+      "command": "python",
+      "args": ["/absolute/path/to/egypt-real-estate-agent/mcp_server/server.py"],
+      "env": { "TARGET_DEVELOPER": "Rosetta Coast Group" }
+    }
+  }
+}

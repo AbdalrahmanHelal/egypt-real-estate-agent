@@ -1,0 +1,41 @@
+name: docs-images
+
+# Regenerates the README charts from the synthetic data and commits them.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "data/generate_synthetic.py"
+      - "pipeline/**"
+      - ".github/workflows/docs-images.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy "matplotlib>=3.9" seaborn scipy
+      - name: Build data and charts
+        run: |
+          python data/generate_synthetic.py
+          python pipeline/features.py
+          python pipeline/eda.py
+          python pipeline/benchmark.py --developer "Rosetta Coast Group"
+          mkdir -p docs
+          cp outputs/benchmark/rosetta-coast-group/01_price_m2_vs_market_by_area.png docs/benchmark_price_by_area.png
+          cp outputs/benchmark/rosetta-coast-group/06_radar_positioning.png docs/benchmark_radar.png
+          cp outputs/eda/03_developer_ranking.png docs/eda_developer_ranking.png
+      - name: Commit charts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add docs/*.png
+          git diff --cached --quiet || git commit -m "Update README charts"
+          git push

@@ -1,0 +1,15 @@
+.env
+*.env
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Generated at runtime
+data/listings.csv
+data/features.csv
+chroma_db/
+generated_charts/
+outputs/

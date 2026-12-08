@@ -1,0 +1,34 @@
+[
+  {
+    "question": "What is the median price per m² for residential units in New Cairo?",
+    "ground_truth": "99,600 EGP per m²"
+  },
+  {
+    "question": "Which unit type has the highest median price per m²?",
+    "ground_truth": "Cabin (179,136 EGP/m²), followed by Chalet (123,286 EGP/m²)"
+  },
+  {
+    "question": "What is the most common installment plan duration?",
+    "ground_truth": "8 years (769 listings)"
+  },
+  {
+    "question": "How many developers are in the dataset?",
+    "ground_truth": "28 developers"
+  },
+  {
+    "question": "How many coastal residential listings are there?",
+    "ground_truth": "2,293 listings across 6 coastal areas"
+  },
+  {
+    "question": "Which developer has the highest median price per m² among those with at least 15 listings?",
+    "ground_truth": "Pharos Living at 163,303 EGP/m² (157 listings)"
+  },
+  {
+    "question": "How does Rosetta Coast Group's price per m² compare to the rest of the market?",
+    "ground_truth": "Rosetta Coast Group median is 100,756 EGP/m² vs market 95,762 EGP/m², +5.2%"
+  },
+  {
+    "question": "In which areas is Rosetta Coast Group active, and how many listings does it have?",
+    "ground_truth": "232 listings across 6 areas: 6th-of-october-city, ain-sokhna, hurghada, new-cairo, ras-el-hekma, sheikh-zayed"
+  }
+]
